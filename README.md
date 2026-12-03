@@ -1,4 +1,5 @@
 # Planora
+HEAD
 
 A calm, focused personal productivity app: tasks, projects, and a clear view of your day.
 
@@ -63,3 +64,5 @@ All data lives in Supabase Postgres. Changes appear instantly on screen and save
   - [x] 5C: dashboard (daily progress, streak, weekly chart, stats) and calendar
 - [x] **Phase 6:** recurring tasks, reminders (while the app is open), drag-and-drop (sidebar and calendar), keyboard shortcuts and quick-find palette
 - [ ] **Phase 7:** testing, accessibility, deployment polish
+planora is a simple space to plan things, stay organized, and keep life a little less chaotic.
+

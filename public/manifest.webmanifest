@@ -1,0 +1,13 @@
+{
+  "name": "Planora",
+  "short_name": "Planora",
+  "description": "A calm, focused place to plan your days.",
+  "start_url": "/today",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f5f5f7",
+  "theme_color": "#f5f5f7",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

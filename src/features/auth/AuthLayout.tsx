@@ -1,8 +1,30 @@
-import type { ReactNode } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 import { motion } from 'motion/react'
 import { BrandMark } from '@/components/layout/BrandMark'
 
-/** Shared frame for the login and signup screens: one calm, centered card. */
+const EASE = [0.22, 1, 0.36, 1] as const
+
+/** Red, bright red and white: the look of the login screens. */
+const RED_GRADIENT = [
+  'radial-gradient(70% 55% at 88% 40%, rgb(255 255 255 / 0.6), transparent 70%)',
+  'radial-gradient(50% 40% at 100% 0%, rgb(255 255 255 / 0.35), transparent 70%)',
+  'linear-gradient(160deg, #ff3b30 0%, #e0160f 50%, #8c0a06 100%)',
+].join(', ')
+
+/** On these screens the accent is red, so buttons and links match the artwork. The app keeps its own accent. */
+const AUTH_ACCENT = {
+  '--accent': '#e5251b',
+  '--accent-soft': 'rgb(229 37 27 / 0.1)',
+} as CSSProperties
+
+/** Little task cards that float on the brand panel. Decorative only. */
+const PREVIEW = [
+  { text: 'Plan the week', done: true, className: 'left-[8%] top-[18%]', rotate: '-4deg', delay: 0.3 },
+  { text: 'Design review at 4:00', done: false, className: 'right-[8%] top-[40%]', rotate: '3deg', delay: 0.45 },
+  { text: 'Ship portfolio v1', done: true, className: 'left-[14%] top-[62%]', rotate: '2deg', delay: 0.6 },
+]
+
+/** Shared frame for login and signup: a red brand panel on desktop, a red header with a sheet on phones. */
 export function AuthLayout({
   title,
   subtitle,
@@ -15,22 +37,95 @@ export function AuthLayout({
   footer: ReactNode
 }) {
   return (
-    <main className="grid min-h-dvh place-items-center px-4 py-12">
-      <motion.div
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-        className="w-full max-w-md"
+    <main className="flex min-h-dvh flex-col lg:grid lg:grid-cols-[1.05fr_1fr]" style={AUTH_ACCENT}>
+      {/* Phone header: logo and tagline on the red gradient */}
+      <header
+        className="relative overflow-hidden px-6 pb-14 pt-[max(2.25rem,env(safe-area-inset-top))] text-white lg:hidden"
+        style={{ backgroundImage: RED_GRADIENT }}
       >
-        <div className="flex flex-col items-center text-center">
-          <BrandMark className="size-14" />
-          <h1 className="mt-6 font-display text-4xl">{title}</h1>
-          <p className="mt-2 text-lg text-ink-muted">{subtitle}</p>
-        </div>
+        <div className="glow-pan absolute -right-10 -top-10 size-48 rounded-full bg-white/30 blur-3xl" />
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, ease: EASE }}
+          className="relative"
+        >
+          <div className="flex items-center gap-3">
+            <BrandMark className="size-11" />
+            <span className="font-display text-2xl">Planora</span>
+          </div>
+          <p className="mt-5 max-w-[16rem] font-display text-2xl leading-snug">A calm place to plan your days.</p>
+        </motion.div>
+      </header>
 
-        <div className="mt-8 card-gradient rounded-card border border-line p-6 shadow-card sm:p-8">{children}</div>
-        <p className="mt-6 text-center text-base text-ink-muted">{footer}</p>
-      </motion.div>
+      {/* Brand panel (desktop only) */}
+      <section
+        aria-hidden
+        className="relative hidden overflow-hidden lg:block"
+        style={{
+          backgroundImage: `radial-gradient(rgb(255 255 255 / 0.1) 1px, transparent 1px), ${RED_GRADIENT}`,
+          backgroundSize: '22px 22px, auto, auto, auto',
+        }}
+      >
+        <div className="glow-pan absolute -left-20 -top-20 size-[30rem] rounded-full bg-[#ff6b5e]/50 blur-3xl" />
+        <div className="glow-pan absolute -bottom-32 -right-20 size-[28rem] rounded-full bg-white/25 blur-3xl [animation-delay:-6s]" />
+
+        <div className="relative flex h-full flex-col justify-between p-12 text-white">
+          <div className="flex items-center gap-3">
+            <BrandMark className="size-10" />
+            <span className="font-display text-2xl">Planora</span>
+          </div>
+
+          {PREVIEW.map((card) => (
+            <motion.div
+              key={card.text}
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: card.delay, ease: EASE }}
+              className={`absolute ${card.className}`}
+            >
+              <div
+                className="drift flex items-center gap-3 rounded-card bg-white/95 px-4 py-3 text-[#1d1d1f] shadow-[0_18px_40px_-12px_rgb(90_0_0/0.5)]"
+                style={{ ['--r' as string]: card.rotate, animationDelay: `${card.delay * 3}s` }}
+              >
+                <span
+                  className={`grid size-5 place-items-center rounded-full border-2 ${
+                    card.done ? 'border-transparent bg-[#e5251b] text-white' : 'border-[#c7c7cc]'
+                  }`}
+                >
+                  {card.done && (
+                    <svg viewBox="0 0 16 16" className="size-3" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M3.5 8.5l3 3 6-7" />
+                    </svg>
+                  )}
+                </span>
+                <span className={card.done ? 'text-[#8e8e93] line-through' : ''}>{card.text}</span>
+              </div>
+            </motion.div>
+          ))}
+
+          <div className="relative">
+            <p className="max-w-sm font-display text-4xl leading-tight">A calm place to plan your days.</p>
+            <p className="mt-3 max-w-xs text-base text-white/75">Tasks, reminders and a calendar, without the noise.</p>
+          </div>
+        </div>
+      </section>
+
+      {/* Form: a rounded sheet that overlaps the red header on phones */}
+      <section className="relative -mt-7 flex-1 rounded-t-[28px] bg-canvas px-5 pb-[max(2.5rem,env(safe-area-inset-bottom))] pt-8 sm:px-8 lg:mt-0 lg:grid lg:place-items-center lg:rounded-none lg:py-10">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.1, ease: EASE }}
+          className="mx-auto w-full max-w-sm"
+        >
+          <h1 className="font-display text-3xl sm:text-4xl">{title}</h1>
+          <p className="mt-2 text-base text-ink-muted">{subtitle}</p>
+
+          <div className="mt-7">{children}</div>
+          <p className="mt-8 text-base text-ink-muted">{footer}</p>
+        </motion.div>
+      </section>
     </main>
   )
 }

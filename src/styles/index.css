@@ -22,7 +22,7 @@
 
   --ink: #1d1d1f;
   --ink-muted: #6e6e73;
-  --ink-faint: #a1a1a6;
+  --ink-faint: #737378; /* darkened from #a1a1a6 so small secondary text is readable (about 4.6:1 on white) */
 
   /* The accent is built from one hue (0-360) so a colour wheel can retheme the whole app. 211 = the original blue. */
   --hue: 211;
@@ -52,7 +52,7 @@
 
     --ink: #f5f5f7;
     --ink-muted: #98989d;
-    --ink-faint: #636366;
+    --ink-faint: #8a8a8e; /* lightened from #636366 for readable secondary text on dark surfaces */
 
     --accent: hsl(var(--hue) 100% 52%);
     --accent-soft: hsl(var(--hue) 70% 16%);
@@ -78,7 +78,7 @@
 
   --ink: #f5f5f7;
   --ink-muted: #98989d;
-  --ink-faint: #636366;
+  --ink-faint: #8a8a8e;
 
   --accent: hsl(var(--hue) 100% 52%);
   --accent-soft: hsl(var(--hue) 70% 16%);
@@ -146,6 +146,21 @@
   :focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
+  }
+
+  /* Touch: no 300ms tap delay or double-tap zoom on controls, and no grey flash on tap. */
+  a,
+  button,
+  [role="switch"],
+  [role="slider"],
+  input,
+  select,
+  textarea,
+  label {
+    touch-action: manipulation;
+  }
+  html {
+    -webkit-tap-highlight-color: transparent;
   }
 }
 
@@ -313,6 +328,67 @@ body {
 }
 .stagger-in > :nth-child(n + 9) {
   animation-delay: 0.45s;
+}
+
+/* ---------- Row action buttons (edit / delete on task cards) ---------- */
+/* Minimal: a quiet icon that gets a soft background on hover. Delete turns red when armed. */
+.y2k-btn {
+  display: inline-grid;
+  place-items: center;
+  min-width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border-radius: 9999px;
+  color: var(--ink-muted);
+  font-size: 0.8125rem;
+  line-height: 1;
+  background: transparent;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+.y2k-btn:active {
+  background: var(--sunken);
+}
+@media (hover: hover) {
+  .y2k-btn:hover {
+    background: var(--sunken);
+    color: var(--ink);
+  }
+  .y2k-delete:hover {
+    color: var(--danger);
+  }
+}
+.y2k-delete[data-armed="true"] {
+  padding: 0 0.75rem;
+  background: var(--danger);
+  color: #fff;
+}
+
+/* ---------- Login / signup ---------- */
+@keyframes drift {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--r, 0deg));
+  }
+  50% {
+    transform: translateY(-10px) rotate(var(--r, 0deg));
+  }
+}
+.drift {
+  animation: drift 6s ease-in-out infinite;
+}
+@keyframes glow-pan {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(6%, 8%) scale(1.12);
+  }
+}
+.glow-pan {
+  animation: glow-pan 14s ease-in-out infinite;
 }
 
 /* ---------- Dialog ---------- */

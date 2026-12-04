@@ -26,6 +26,14 @@ export const InboxIcon = (props: IconProps) => (
   </Icon>
 )
 
+export const PlanIcon = (props: IconProps) => (
+  <Icon {...props}>
+    <path d="M4 6.5h2M4 12h2M4 17.5h2" />
+    <rect x="9.5" y="4.5" width="10.5" height="4" rx="1.5" />
+    <rect x="9.5" y="10.5" width="10.5" height="8.5" rx="1.5" />
+  </Icon>
+)
+
 export const SunIcon = (props: IconProps) => (
   <Icon {...props}>
     <circle cx="12" cy="12" r="3.75" />
@@ -107,5 +115,19 @@ export const BellIcon = (props: IconProps) => (
 export const FolderIcon = (props: IconProps) => (
   <Icon {...props}>
     <path d="M3.5 7.5a2 2 0 0 1 2-2h3.6a2 2 0 0 1 1.5.7l1 1.1a2 2 0 0 0 1.5.7h5.4a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z" />
+  </Icon>
+)
+
+export const PencilIcon = (props: IconProps) => (
+  <Icon {...props}>
+    <path d="M4 20h4L19.2 8.8a2.1 2.1 0 0 0-3-3L5 17z" />
+    <path d="M14.5 7.5l3 3" />
+  </Icon>
+)
+
+export const TrashIcon = (props: IconProps) => (
+  <Icon {...props}>
+    <path d="M4.5 7h15M10 11v5.5M14 11v5.5" />
+    <path d="M6 7l.9 11.4a1.5 1.5 0 0 0 1.5 1.4h7.2a1.5 1.5 0 0 0 1.5-1.4L18 7M9 7V4.5h6V7" />
   </Icon>
 )

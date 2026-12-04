@@ -13,6 +13,8 @@ import { useTasks } from './TasksProvider'
 
 const priorities: TaskPriority[] = ['none', 'low', 'medium', 'high']
 
+const minutesOfDay = (date: Date) => date.getHours() * 60 + date.getMinutes()
+
 type TaskFormProps = {
   formId: string
   /** The task being edited, or null when creating a new one. */
@@ -40,7 +42,9 @@ function TaskForm({ formId, task, defaultDue, defaultProjectId, onDone }: TaskFo
   const [priority, setPriority] = useState<TaskPriority>(task?.priority ?? 'none')
   const [projectId, setProjectId] = useState<string | null>(task ? task.project_id : defaultProjectId)
   const [date, setDate] = useState(initialDue ? toDateInput(initialDue) : '')
-  const [time, setTime] = useState(task?.due_has_time && initialDue ? toTimeInput(initialDue) : '')
+  // A new task opened from a time slot (Plan page) arrives with its time; day-only dates are midnight.
+  const hasTime = task ? task.due_has_time : initialDue !== null && minutesOfDay(initialDue) > 0
+  const [time, setTime] = useState(hasTime && initialDue ? toTimeInput(initialDue) : '')
   const [recurrence, setRecurrence] = useState(task?.recurrence_rule ?? '')
   const [remind, setRemind] = useState(task?.remind_minutes != null ? String(task.remind_minutes) : '')
   const [titleError, setTitleError] = useState<string | undefined>()

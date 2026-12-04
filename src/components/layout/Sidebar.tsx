@@ -7,6 +7,7 @@ import {
   CheckCircleIcon,
   ClockIcon,
   InboxIcon,
+  PlanIcon,
   PlusIcon,
   SearchIcon,
   SunIcon,
@@ -195,6 +196,7 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
           onNavigate={onNavigate}
           onDropTask={dropOn((task) => rescheduleTo(task, startOfToday()), 'Moved to Today.')}
         />
+        <NavItem to="/plan" icon={<PlanIcon />} label="Plan" onNavigate={onNavigate} />
         <NavItem to="/upcoming" icon={<ClockIcon />} label="Upcoming" onNavigate={onNavigate} />
         <NavItem to="/calendar" icon={<CalendarIcon />} label="Calendar" onNavigate={onNavigate} />
         <NavItem to="/completed" icon={<CheckCircleIcon />} label="Completed" onNavigate={onNavigate} />

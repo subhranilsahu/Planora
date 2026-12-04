@@ -24,7 +24,8 @@ export function Checkbox({ checked, onCheckedChange, label, disabled, className,
   return (
     <label
       className={cn(
-        'relative inline-flex size-6 shrink-0 cursor-pointer items-center justify-center',
+        // The invisible ::before makes the tap target about 44px without changing the layout.
+        'relative inline-flex size-6 shrink-0 cursor-pointer items-center justify-center before:absolute before:-inset-2.5',
         disabled && 'cursor-not-allowed opacity-50',
         className,
       )}

@@ -101,7 +101,7 @@ export function SignupPage() {
           type="password"
           autoComplete="new-password"
           value={password}
-          hint="At least 8 characters."
+          hint="At least 10 characters."
           error={errors.password}
           onChange={(event) => setPassword(event.target.value)}
         />

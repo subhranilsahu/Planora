@@ -2,22 +2,15 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="description" content="Planora: a calm, focused place to plan your days." />
     <meta name="theme-color" content="#F5F5F7" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <title>Planora</title>
 
-    <!-- Apply the saved theme before first paint so dark mode never flashes white. -->
-    <script>
-      try {
-        var t = localStorage.getItem('planora.theme')
-        if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t)
-        var h = localStorage.getItem('planora.hue')
-        if (h !== null && h >= 0 && h <= 360) document.documentElement.style.setProperty('--hue', h)
-      } catch (e) {}
-    </script>
+    <!-- Apply the saved theme and accent before first paint so dark mode never flashes white. -->
+    <script src="/theme-init.js"></script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

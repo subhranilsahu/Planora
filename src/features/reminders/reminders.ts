@@ -1,7 +1,7 @@
 /**
  * Reminder options and browser-notification helpers.
- * Reminders fire while Planora is open in a browser tab; a closed browser
- * cannot be reached without a server-side push service.
+ * These reminders fire while Planora is open in a browser tab. For reminders
+ * when the app is closed (2 h, 1 h and 30 min before), see features/push.
  */
 
 export const REMINDER_OPTIONS = [

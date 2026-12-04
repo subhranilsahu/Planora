@@ -1,5 +1,5 @@
-import { useRef, useState } from 'react'
-import { BellIcon, RepeatIcon } from '@/components/icons'
+import { useEffect, useRef, useState } from 'react'
+import { BellIcon, PencilIcon, RepeatIcon, TrashIcon } from '@/components/icons'
 import { Checkbox, PriorityMark } from '@/components/ui'
 import { cn } from '@/lib/cn'
 import { dueDate, formatDue, formatTime, isOverdue, relativeDay } from '@/lib/dates'
@@ -23,7 +23,7 @@ const COMPLETE_DELAY_MS = 900
 
 /** One task row. Tick it, click it to edit, or drag it onto a project or a calendar day. */
 export function TaskRow({ task, meta = 'due', showProject = true }: TaskRowProps) {
-  const { setCompleted } = useTasks()
+  const { setCompleted, removeTask } = useTasks()
   const { projects } = useProjects()
   const { tagsByTask } = useTags()
   const taskTags = tagsByTask.get(task.id) ?? []
@@ -35,6 +35,21 @@ export function TaskRow({ task, meta = 'due', showProject = true }: TaskRowProps
   const [dragging, setDragging] = useState(false)
   const timer = useRef<number | undefined>(undefined)
   const done = task.completed_at !== null || pendingDone
+
+  // Delete asks twice: the first tap turns the button into "Sure?" for a few seconds.
+  const [armed, setArmed] = useState(false)
+  const armTimer = useRef<number | undefined>(undefined)
+  useEffect(() => () => window.clearTimeout(armTimer.current), [])
+
+  function handleDelete() {
+    if (!armed) {
+      setArmed(true)
+      armTimer.current = window.setTimeout(() => setArmed(false), 3000)
+      return
+    }
+    window.clearTimeout(armTimer.current)
+    removeTask(task.id)
+  }
 
   function handleToggle(next: boolean) {
     if (next) {
@@ -121,6 +136,22 @@ export function TaskRow({ task, meta = 'due', showProject = true }: TaskRowProps
           </span>
         )}
       </button>
+
+      <div className="flex shrink-0 items-center gap-2 self-center">
+        <button type="button" onClick={() => openEdit(task)} className="y2k-btn" aria-label={`Edit ${task.title}`}>
+          <PencilIcon className="size-4" />
+        </button>
+        <button
+          type="button"
+          onClick={handleDelete}
+          onBlur={() => setArmed(false)}
+          data-armed={armed}
+          className="y2k-btn y2k-delete"
+          aria-label={armed ? `Confirm delete ${task.title}` : `Delete ${task.title}`}
+        >
+          {armed ? 'Sure?' : <TrashIcon className="size-4" />}
+        </button>
+      </div>
     </div>
   )
 }

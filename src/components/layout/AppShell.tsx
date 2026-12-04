@@ -1,9 +1,11 @@
-import { useEffect, useState } from 'react'
+import { Suspense, useEffect, useRef, useState } from 'react'
 import { useLocation, useOutlet } from 'react-router'
 import { AnimatePresence, motion } from 'motion/react'
 import { CloseIcon, MenuIcon, PlusIcon } from '@/components/icons'
 import { BrandMark } from './BrandMark'
-import { Button, EmptyState, Spinner } from '@/components/ui'
+import { LampSwitch } from './LampSwitch'
+import { PageSkeleton } from './PageSkeleton'
+import { Button, EmptyState } from '@/components/ui'
 import { useUser } from '@/features/auth/AuthProvider'
 import { ProjectEditorProvider } from '@/features/projects/ProjectEditorProvider'
 import { ProjectsProvider, useProjects } from '@/features/projects/ProjectsProvider'
@@ -16,19 +18,24 @@ import { SidebarContent } from './Sidebar'
 
 const ease = [0.22, 1, 0.36, 1] as const
 
+const PAGE_TITLES: Record<string, string> = {
+  '/dashboard': 'Dashboard',
+  '/search': 'Search',
+  '/inbox': 'Inbox',
+  '/today': 'Today',
+  '/plan': 'Plan',
+  '/upcoming': 'Upcoming',
+  '/calendar': 'Calendar',
+  '/completed': 'Completed',
+  '/tags': 'Tags',
+}
+
 /** What the content area shows: a spinner while loading, a retry screen on failure, otherwise the page. */
 function Content() {
   const tasks = useTasks()
   const projects = useProjects()
 
-  if (tasks.isLoading || projects.isLoading) {
-    return (
-      <div role="status" className="grid place-items-center py-24">
-        <Spinner className="size-6 text-ink-faint" />
-        <span className="sr-only">Loading your tasks</span>
-      </div>
-    )
-  }
+  if (tasks.isLoading || projects.isLoading) return <PageSkeleton />
 
   const error = tasks.loadError ?? projects.loadError
   if (error) {
@@ -63,7 +70,7 @@ function AnimatedOutlet() {
   const outlet = useOutlet()
   return (
     <div key={location.pathname} className="page">
-      {outlet}
+      <Suspense fallback={<PageSkeleton />}>{outlet}</Suspense>
     </div>
   )
 }
@@ -71,7 +78,30 @@ function AnimatedOutlet() {
 function ShellLayout() {
   const { openNew } = useTaskEditor()
   const [drawerOpen, setDrawerOpen] = useState(false)
+  const { pathname } = useLocation()
+  const mainRef = useRef<HTMLElement>(null)
+  const menuButtonRef = useRef<HTMLButtonElement>(null)
+  const drawerWasOpen = useRef(false)
+  const firstPage = useRef(true)
   useReminders()
+
+  // When the drawer closes, hand focus back to the button that opened it.
+  useEffect(() => {
+    if (drawerWasOpen.current && !drawerOpen) menuButtonRef.current?.focus()
+    drawerWasOpen.current = drawerOpen
+  }, [drawerOpen])
+
+  // Each page gets its own tab title, and after a navigation focus moves to the page so
+  // keyboard and screen-reader users start at the top of the new content.
+  useEffect(() => {
+    const name = PAGE_TITLES[pathname] ?? (pathname.startsWith('/project/') ? 'Project' : null)
+    document.title = name ? `${name} · Planora` : 'Planora'
+    if (firstPage.current) {
+      firstPage.current = false
+      return
+    }
+    mainRef.current?.focus({ preventScroll: true })
+  }, [pathname])
 
   // Esc closes the mobile drawer.
   useEffect(() => {
@@ -85,14 +115,32 @@ function ShellLayout() {
 
   return (
     <div className="min-h-dvh md:grid md:grid-cols-[18rem_minmax(0,1fr)]">
+      <a
+        href="#main"
+        onClick={(event) => {
+          event.preventDefault()
+          mainRef.current?.focus()
+        }}
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-control focus:bg-accent focus:px-4 focus:py-2 focus:text-white"
+      >
+        Skip to content
+      </a>
+
       {/* Desktop sidebar */}
-      <aside className="vibrancy hidden border-r border-line px-3 py-5 md:sticky md:top-0 md:flex md:h-dvh md:flex-col md:overflow-y-auto">
+      <aside
+        inert={drawerOpen}
+        className="vibrancy hidden border-r border-line px-3 py-5 md:sticky md:top-0 md:flex md:h-dvh md:flex-col md:overflow-y-auto"
+      >
         <SidebarContent />
       </aside>
 
       {/* Mobile top bar */}
-      <div className="vibrancy sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-line px-4 md:hidden">
+      <div
+        inert={drawerOpen}
+        className="vibrancy sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-line px-4 md:hidden"
+      >
         <button
+          ref={menuButtonRef}
           type="button"
           onClick={() => setDrawerOpen(true)}
           aria-label="Open menu"
@@ -103,6 +151,9 @@ function ShellLayout() {
         <BrandMark className="size-7" />
         <span className="font-display text-xl">Planora</span>
       </div>
+
+      {/* Pull-cord for light and dark mode, hanging from the top-right corner */}
+      <LampSwitch />
 
       {/* Mobile drawer */}
       <AnimatePresence>
@@ -143,7 +194,7 @@ function ShellLayout() {
         )}
       </AnimatePresence>
 
-      <main className="min-w-0">
+      <main id="main" ref={mainRef} tabIndex={-1} inert={drawerOpen} className="min-w-0 outline-none">
         <div className="mx-auto w-full max-w-6xl px-5 pb-32 pt-8 sm:px-8 md:px-10 md:pb-20 md:pt-12">
           <Content />
         </div>
@@ -153,8 +204,9 @@ function ShellLayout() {
       <button
         type="button"
         onClick={() => openNew()}
+        inert={drawerOpen}
         aria-label="New task"
-        className="fixed bottom-5 right-5 z-30 grid size-14 place-items-center rounded-full bg-accent text-white shadow-float transition active:scale-90 md:hidden"
+        className="fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-[max(1.25rem,env(safe-area-inset-right))] z-30 grid size-14 place-items-center rounded-full bg-accent text-white shadow-float transition active:scale-90 md:hidden"
       >
         <PlusIcon className="size-6" />
       </button>

@@ -17,7 +17,8 @@ self.addEventListener('push', (event) => {
       tag: data.tag,
       icon: '/favicon.svg',
       badge: '/favicon.svg',
-      data: { url: data.url || '/today' },
+      // Only same-site paths are allowed, whatever the payload says.
+      data: { url: typeof data.url === 'string' && /^\/(?!\/)/.test(data.url) ? data.url : '/today' },
     }),
   )
 })

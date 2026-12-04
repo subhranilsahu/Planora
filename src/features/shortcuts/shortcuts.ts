@@ -3,6 +3,7 @@ export const GO_SHORTCUTS = [
   { key: 'd', label: 'Dashboard', to: '/dashboard' },
   { key: 'i', label: 'Inbox', to: '/inbox' },
   { key: 't', label: 'Today', to: '/today' },
+  { key: 'p', label: 'Plan', to: '/plan' },
   { key: 'u', label: 'Upcoming', to: '/upcoming' },
   { key: 'c', label: 'Calendar', to: '/calendar' },
   { key: 's', label: 'Search', to: '/search' },

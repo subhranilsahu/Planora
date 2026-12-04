@@ -13,7 +13,7 @@ export const signupSchema = z.object({
   // Supabase hashes with bcrypt, which only reads the first 72 characters.
   password: z
     .string()
-    .min(8, { error: 'Use at least 8 characters.' })
+    .min(10, { error: 'Use at least 10 characters.' })
     .max(72, { error: 'Use 72 characters or fewer.' }),
 })
 

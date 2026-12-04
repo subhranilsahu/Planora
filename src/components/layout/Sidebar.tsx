@@ -18,6 +18,7 @@ import { useAuth, useUser } from '@/features/auth/AuthProvider'
 import { useProjectEditor } from '@/features/projects/ProjectEditorProvider'
 import { useProjects } from '@/features/projects/ProjectsProvider'
 import { PushToggle } from '@/features/push/PushToggle'
+import { InstallButton } from '@/features/pwa/InstallButton'
 import { AccentPicker } from './AccentPicker'
 import { BrandMark } from './BrandMark'
 import { useTheme, type Theme } from '@/hooks/useTheme'
@@ -242,6 +243,7 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
       </div>
 
       <div className="mt-auto flex flex-col gap-3 pt-6">
+        <InstallButton />
         <PushToggle />
         <AccentPicker />
         <button

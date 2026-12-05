@@ -18,6 +18,10 @@ type AuthContextValue = {
   updatePassword: (password: string) => Promise<AuthResult>
   /** Permanently deletes the account and all its data, then signs out on this device. */
   deleteAccount: () => Promise<AuthResult>
+  /** Starts an anonymous account with no email or password. Its data stays tied to this browser. */
+  signInAsGuest: () => Promise<AuthResult>
+  /** Changes the name shown in the sidebar. */
+  updateDisplayName: (name: string) => Promise<AuthResult>
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null)
@@ -126,9 +130,39 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   }, [])
 
+  const signInAsGuest = useCallback<AuthContextValue['signInAsGuest']>(async () => {
+    try {
+      // Needs "Allow anonymous sign-ins" on in the Supabase dashboard.
+      const { error } = await supabase.auth.signInAnonymously()
+      return error ? { ok: false, error: 'Guest mode is not available right now.' } : { ok: true }
+    } catch {
+      return { ok: false, error: GENERIC_AUTH_ERROR }
+    }
+  }, [])
+
+  const updateDisplayName = useCallback<AuthContextValue['updateDisplayName']>(async (name) => {
+    try {
+      // The signed-in user updates in place through onAuthStateChange, so the sidebar follows.
+      const { error } = await supabase.auth.updateUser({ data: { display_name: name } })
+      return error ? { ok: false, error: 'Could not save your name. Please try again.' } : { ok: true }
+    } catch {
+      return { ok: false, error: GENERIC_AUTH_ERROR }
+    }
+  }, [])
+
   const value = useMemo(
-    () => ({ state, signIn, signUp, signOut, sendPasswordReset, updatePassword, deleteAccount }),
-    [state, signIn, signUp, signOut, sendPasswordReset, updatePassword, deleteAccount],
+    () => ({
+      state,
+      signIn,
+      signUp,
+      signOut,
+      sendPasswordReset,
+      updatePassword,
+      deleteAccount,
+      signInAsGuest,
+      updateDisplayName,
+    }),
+    [state, signIn, signUp, signOut, sendPasswordReset, updatePassword, deleteAccount, signInAsGuest, updateDisplayName],
   )
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>

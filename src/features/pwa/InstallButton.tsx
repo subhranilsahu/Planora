@@ -8,14 +8,16 @@ type InstallPromptEvent = Event & {
 }
 
 /**
- * "Install app" button. It only appears when the browser says Planora can be installed
- * (Android Chrome, desktop Chrome or Edge) and the app is not installed yet.
+ * "Install app" button, for phones and tablets only (touch screens). It appears when the browser
+ * says Planora can be installed (Android Chrome) and the app is not installed yet.
  * On iPhone there is no such event: use Share, then Add to Home Screen.
  */
 export function InstallButton() {
   const [prompt, setPrompt] = useState<InstallPromptEvent | null>(null)
 
   useEffect(() => {
+    // Desktop browsers keep their own install icon in the address bar; this button is not shown there.
+    if (!window.matchMedia('(hover: none) and (pointer: coarse)').matches) return
     const onPrompt = (event: Event) => {
       event.preventDefault()
       setPrompt(event as InstallPromptEvent)

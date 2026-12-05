@@ -17,6 +17,10 @@ export const signupSchema = z.object({
     .max(72, { error: 'Use 72 characters or fewer.' }),
 })
 
+export const forgotSchema = z.object({ email })
+
+export const resetSchema = z.object({ password: signupSchema.shape.password })
+
 /** First error message per field, e.g. { email: 'Enter a valid email address.' }. */
 export function fieldErrors(error: z.ZodError): Record<string, string> {
   const result: Record<string, string> = {}

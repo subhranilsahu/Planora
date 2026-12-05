@@ -100,7 +100,8 @@ function DayCell({ day, month, today, selected, count, titles, onSelect, onAdd, 
         aria-label={`Add a task on ${format(day, 'd MMMM')}`}
         onClick={onAdd}
         className={cn(
-          'absolute right-1.5 top-1.5 grid size-7 place-items-center rounded-full bg-accent text-white shadow-card transition duration-150 hover:scale-110 focus-visible:opacity-100 group-hover:opacity-100',
+          // Hidden on phones: the cell is too narrow and it would sit on top of the date. The add bar below does the job there.
+          'absolute right-1.5 top-1.5 hidden size-7 place-items-center rounded-full bg-accent text-white shadow-card transition duration-150 hover:scale-110 focus-visible:opacity-100 group-hover:opacity-100 sm:grid',
           selected ? 'opacity-100' : 'opacity-0',
         )}
       >

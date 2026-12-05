@@ -15,6 +15,7 @@ import {
 } from '@/components/icons'
 import { Button, useToast } from '@/components/ui'
 import { useAuth, useUser } from '@/features/auth/AuthProvider'
+import { DeleteAccount } from '@/features/auth/DeleteAccount'
 import { useProjectEditor } from '@/features/projects/ProjectEditorProvider'
 import { useProjects } from '@/features/projects/ProjectsProvider'
 import { PushToggle } from '@/features/push/PushToggle'
@@ -265,6 +266,7 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
             Log out
           </Button>
         </div>
+        <DeleteAccount />
         <ThemeSwitch />
       </div>
     </LayoutGroup>

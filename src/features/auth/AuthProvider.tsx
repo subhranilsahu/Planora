@@ -12,6 +12,12 @@ type AuthContextValue = {
   signIn: (email: string, password: string) => Promise<AuthResult>
   signUp: (input: { email: string; password: string; displayName: string }) => Promise<AuthResult>
   signOut: () => Promise<void>
+  /** Emails a link that opens /reset-password. */
+  sendPasswordReset: (email: string) => Promise<AuthResult>
+  /** Sets a new password for the signed-in user (used right after opening the reset link). */
+  updatePassword: (password: string) => Promise<AuthResult>
+  /** Permanently deletes the account and all its data, then signs out on this device. */
+  deleteAccount: () => Promise<AuthResult>
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null)
@@ -87,7 +93,43 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     await supabase.auth.signOut()
   }, [])
 
-  const value = useMemo(() => ({ state, signIn, signUp, signOut }), [state, signIn, signUp, signOut])
+  const sendPasswordReset = useCallback<AuthContextValue['sendPasswordReset']>(async (email) => {
+    try {
+      const { error } = await supabase.auth.resetPasswordForEmail(email, {
+        redirectTo: `${window.location.origin}/reset-password`,
+      })
+      return error ? { ok: false, error: friendlyAuthError(error) } : { ok: true }
+    } catch {
+      return { ok: false, error: GENERIC_AUTH_ERROR }
+    }
+  }, [])
+
+  const updatePassword = useCallback<AuthContextValue['updatePassword']>(async (password) => {
+    try {
+      const { error } = await supabase.auth.updateUser({ password })
+      return error ? { ok: false, error: friendlyAuthError(error) } : { ok: true }
+    } catch {
+      return { ok: false, error: GENERIC_AUTH_ERROR }
+    }
+  }, [])
+
+  const deleteAccount = useCallback<AuthContextValue['deleteAccount']>(async () => {
+    try {
+      // A database function deletes the auth user; every table cascades from it.
+      const { error } = await supabase.rpc('delete_my_account')
+      if (error) return { ok: false, error: 'Could not delete your account. Please try again.' }
+      // The user no longer exists on the server, so only clear this device.
+      await supabase.auth.signOut({ scope: 'local' })
+      return { ok: true }
+    } catch {
+      return { ok: false, error: GENERIC_AUTH_ERROR }
+    }
+  }, [])
+
+  const value = useMemo(
+    () => ({ state, signIn, signUp, signOut, sendPasswordReset, updatePassword, deleteAccount }),
+    [state, signIn, signUp, signOut, sendPasswordReset, updatePassword, deleteAccount],
+  )
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
 }

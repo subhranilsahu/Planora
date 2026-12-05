@@ -27,7 +27,7 @@ function Reveal({ index, className, children }: { index: number; className?: str
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.8, ease, delay: 0.3 + index * 0.14 }}
+      transition={{ duration: 0.5, ease, delay: 0.1 + index * 0.06 }}
       className={className}
     >
       {children}

@@ -1,5 +1,5 @@
 import { useEffect, useId, useState, type FormEvent } from 'react'
-import { Button, Dialog, Input, Select, Textarea, priorityMeta } from '@/components/ui'
+import { Button, Dialog, Input, Select, Textarea, priorityMeta, useToast } from '@/components/ui'
 import { useProjects } from '@/features/projects/ProjectsProvider'
 import { TagInput } from '@/features/tags/TagInput'
 import { useTags } from '@/features/tags/TagsProvider'
@@ -29,6 +29,7 @@ type TaskFormProps = {
 /** The form fields. Mounted only while the dialog is open, so it always starts fresh. */
 function TaskForm({ formId, task, defaultDue, defaultProjectId, onDone }: TaskFormProps) {
   const { addTask, updateTask } = useTasks()
+  const { show } = useToast()
   const { projects } = useProjects()
   const { tags, tagsByTask, setTaskTags } = useTags()
 
@@ -141,8 +142,12 @@ function TaskForm({ formId, task, defaultDue, defaultProjectId, onDone }: TaskFo
         <Select
           label="Reminder"
           value={date && time ? remind : ''}
-          disabled={!date || !time}
           onChange={(event) => {
+            // A reminder counts back from a clock time, so without one say what to do first.
+            if (!date || !time) {
+              show(!date ? 'Pick a due date and a time first, then set a reminder.' : 'Set a time first, then choose a reminder.', 'error')
+              return
+            }
             setRemind(event.target.value)
             // Ask for permission at the moment the person turns a reminder on.
             if (event.target.value !== '' && notificationPermission() === 'default') void requestNotificationPermission()
@@ -160,7 +165,7 @@ function TaskForm({ formId, task, defaultDue, defaultProjectId, onDone }: TaskFo
           ? 'Pick a due date to repeat this task.'
           : !time
             ? 'Add a time to set a reminder.'
-            : 'Reminders show while Planora is open in a browser tab.'}
+            : 'Turn on "Background reminders" in the sidebar to get these even when Planora is closed.'}
       </p>
 
       <Select label="Project" value={projectId ?? ''} onChange={(event) => setProjectId(event.target.value || null)}>

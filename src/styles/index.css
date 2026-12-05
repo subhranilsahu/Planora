@@ -426,6 +426,44 @@ body {
   }
 }
 
+/* ---------- Phones: lighter and smoother ---------- */
+/* Blur effects and long staggered entrances cost the most on phones, so they are trimmed there. */
+@media (max-width: 767px) {
+  .vibrancy {
+    background: var(--surface);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .page > :not([data-static]) {
+    animation-duration: 0.3s;
+    animation-delay: 0s;
+  }
+  .page > :nth-child(n) {
+    animation-delay: 0s;
+  }
+  .stagger-in > * {
+    animation: none;
+  }
+  .planora-dialog::backdrop {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+@media (max-width: 1023px) {
+  .glow-pan,
+  .drift {
+    animation: none;
+  }
+}
+
+/* Installed app: no accidental pull-to-refresh or rubber-banding at the edges. */
+@media (display-mode: standalone) {
+  html,
+  body {
+    overscroll-behavior-y: none;
+  }
+}
+
 /* Respect the OS "reduce motion" setting everywhere. */
 @media (prefers-reduced-motion: reduce) {
   *,

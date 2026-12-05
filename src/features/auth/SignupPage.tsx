@@ -44,6 +44,7 @@ export function SignupPage() {
   if (confirmEmailFor) {
     return (
       <AuthLayout
+        variant="blue"
         title="Check your inbox"
         subtitle={`We sent a confirmation link to ${confirmEmailFor}. Open it to finish creating your account.`}
         footer={
@@ -64,6 +65,7 @@ export function SignupPage() {
 
   return (
     <AuthLayout
+      variant="blue"
       title="Create your account"
       subtitle="A calm place to plan your days."
       footer={

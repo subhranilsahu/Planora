@@ -214,7 +214,10 @@ export type Database = {
       }
     }
     Views: { [_ in never]: never }
-    Functions: { [_ in never]: never }
+    Functions: {
+      /** Deletes the signed-in user's account and, by cascade, all of their data. */
+      delete_my_account: { Args: Record<string, never>; Returns: undefined }
+    }
     Enums: {
       task_priority: TaskPriority
     }

@@ -4,18 +4,31 @@ import { BrandMark } from '@/components/layout/BrandMark'
 
 const EASE = [0.22, 1, 0.36, 1] as const
 
-/** Red, bright red and white: the look of the login screens. */
-const RED_GRADIENT = [
-  'radial-gradient(70% 55% at 88% 40%, rgb(255 255 255 / 0.6), transparent 70%)',
-  'radial-gradient(50% 40% at 100% 0%, rgb(255 255 255 / 0.35), transparent 70%)',
-  'linear-gradient(160deg, #ff3b30 0%, #e0160f 50%, #8c0a06 100%)',
-].join(', ')
-
-/** On these screens the accent is red, so buttons and links match the artwork. The app keeps its own accent. */
-const AUTH_ACCENT = {
-  '--accent': '#e5251b',
-  '--accent-soft': 'rgb(229 37 27 / 0.1)',
-} as CSSProperties
+/** Two looks for the auth screens. Blue is the default for all of them; pass variant="red" to switch one. */
+const THEMES = {
+  red: {
+    gradient: [
+      'radial-gradient(70% 55% at 88% 40%, rgb(255 255 255 / 0.6), transparent 70%)',
+      'radial-gradient(50% 40% at 100% 0%, rgb(255 255 255 / 0.35), transparent 70%)',
+      'linear-gradient(160deg, #ff3b30 0%, #e0160f 50%, #8c0a06 100%)',
+    ].join(', '),
+    accent: '#e5251b',
+    accentSoft: 'rgb(229 37 27 / 0.1)',
+    glow: 'bg-[#ff6b5e]/50',
+    shadow: '0 18px 40px -12px rgb(90 0 0 / 0.5)',
+  },
+  blue: {
+    gradient: [
+      'radial-gradient(70% 55% at 88% 40%, rgb(255 255 255 / 0.5), transparent 70%)',
+      'radial-gradient(50% 40% at 100% 0%, rgb(255 255 255 / 0.3), transparent 70%)',
+      'linear-gradient(160deg, #3aa0ff 0%, #0071e3 50%, #0a2a8a 100%)',
+    ].join(', '),
+    accent: '#0071e3',
+    accentSoft: 'rgb(0 113 227 / 0.1)',
+    glow: 'bg-[#5ac8fa]/50',
+    shadow: '0 18px 40px -12px rgb(0 20 90 / 0.5)',
+  },
+} as const
 
 /** Little task cards that float on the brand panel. Decorative only. */
 const PREVIEW = [
@@ -24,30 +37,36 @@ const PREVIEW = [
   { text: 'Ship portfolio v1', done: true, className: 'left-[14%] top-[62%]', rotate: '2deg', delay: 0.6 },
 ]
 
-/** Shared frame for login and signup: a red brand panel on desktop, a red header with a sheet on phones. */
+/** Shared frame for login, signup and password screens: a brand panel on desktop, a header and sheet on phones. */
 export function AuthLayout({
   title,
   subtitle,
   children,
   footer,
+  variant = 'blue',
 }: {
   title: string
   subtitle: string
   children: ReactNode
   footer: ReactNode
+  variant?: keyof typeof THEMES
 }) {
+  const theme = THEMES[variant]
+  // On these screens the accent follows the variant, so buttons and links match the artwork.
+  const accentVars = { '--accent': theme.accent, '--accent-soft': theme.accentSoft } as CSSProperties
+
   return (
-    <main className="flex min-h-dvh flex-col lg:grid lg:grid-cols-[1.05fr_1fr]" style={AUTH_ACCENT}>
-      {/* Phone header: logo and tagline on the red gradient */}
+    <main className="flex min-h-dvh flex-col lg:grid lg:grid-cols-[1.05fr_1fr]" style={accentVars}>
+      {/* Phone header: logo and tagline on the gradient */}
       <header
         className="relative overflow-hidden px-6 pb-14 pt-[max(2.25rem,env(safe-area-inset-top))] text-white lg:hidden"
-        style={{ backgroundImage: RED_GRADIENT }}
+        style={{ backgroundImage: theme.gradient }}
       >
-        <div className="glow-pan absolute -right-10 -top-10 size-48 rounded-full bg-white/30 blur-3xl" />
+        <div className="absolute -right-10 -top-10 size-48 rounded-full bg-white/30 blur-3xl" />
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, ease: EASE }}
+          transition={{ duration: 0.4, ease: EASE }}
           className="relative"
         >
           <div className="flex items-center gap-3">
@@ -63,11 +82,11 @@ export function AuthLayout({
         aria-hidden
         className="relative hidden overflow-hidden lg:block"
         style={{
-          backgroundImage: `radial-gradient(rgb(255 255 255 / 0.1) 1px, transparent 1px), ${RED_GRADIENT}`,
+          backgroundImage: `radial-gradient(rgb(255 255 255 / 0.1) 1px, transparent 1px), ${theme.gradient}`,
           backgroundSize: '22px 22px, auto, auto, auto',
         }}
       >
-        <div className="glow-pan absolute -left-20 -top-20 size-[30rem] rounded-full bg-[#ff6b5e]/50 blur-3xl" />
+        <div className={`glow-pan absolute -left-20 -top-20 size-[30rem] rounded-full blur-3xl ${theme.glow}`} />
         <div className="glow-pan absolute -bottom-32 -right-20 size-[28rem] rounded-full bg-white/25 blur-3xl [animation-delay:-6s]" />
 
         <div className="relative flex h-full flex-col justify-between p-12 text-white">
@@ -85,13 +104,14 @@ export function AuthLayout({
               className={`absolute ${card.className}`}
             >
               <div
-                className="drift flex items-center gap-3 rounded-card bg-white/95 px-4 py-3 text-[#1d1d1f] shadow-[0_18px_40px_-12px_rgb(90_0_0/0.5)]"
-                style={{ ['--r' as string]: card.rotate, animationDelay: `${card.delay * 3}s` }}
+                className="drift flex items-center gap-3 rounded-card bg-white/95 px-4 py-3 text-[#1d1d1f]"
+                style={{ ['--r' as string]: card.rotate, animationDelay: `${card.delay * 3}s`, boxShadow: theme.shadow }}
               >
                 <span
                   className={`grid size-5 place-items-center rounded-full border-2 ${
-                    card.done ? 'border-transparent bg-[#e5251b] text-white' : 'border-[#c7c7cc]'
+                    card.done ? 'border-transparent text-white' : 'border-[#c7c7cc]'
                   }`}
+                  style={card.done ? { backgroundColor: theme.accent } : undefined}
                 >
                   {card.done && (
                     <svg viewBox="0 0 16 16" className="size-3" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
@@ -111,12 +131,12 @@ export function AuthLayout({
         </div>
       </section>
 
-      {/* Form: a rounded sheet that overlaps the red header on phones */}
+      {/* Form: a rounded sheet that overlaps the header on phones */}
       <section className="relative -mt-7 flex-1 rounded-t-[28px] bg-canvas px-5 pb-[max(2.5rem,env(safe-area-inset-bottom))] pt-8 sm:px-8 lg:mt-0 lg:grid lg:place-items-center lg:rounded-none lg:py-10">
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.1, ease: EASE }}
+          transition={{ duration: 0.4, delay: 0.05, ease: EASE }}
           className="mx-auto w-full max-w-sm"
         >
           <h1 className="font-display text-3xl sm:text-4xl">{title}</h1>

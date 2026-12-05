@@ -2,7 +2,9 @@ import { lazy } from 'react'
 import { createBrowserRouter, Navigate, type RouteObject } from 'react-router'
 import { AppShell } from '@/components/layout/AppShell'
 import { GuestOnly, RequireAuth } from '@/features/auth/AuthGate'
+import { ForgotPasswordPage } from '@/features/auth/ForgotPasswordPage'
 import { LoginPage } from '@/features/auth/LoginPage'
+import { ResetPasswordPage } from '@/features/auth/ResetPasswordPage'
 import { SignupPage } from '@/features/auth/SignupPage'
 import { CompletedView } from '@/features/views/CompletedView'
 import { InboxView } from '@/features/views/InboxView'
@@ -28,8 +30,11 @@ const routes: RouteObject[] = [
     children: [
       { path: '/login', element: <LoginPage /> },
       { path: '/signup', element: <SignupPage /> },
+      { path: '/forgot-password', element: <ForgotPasswordPage /> },
     ],
   },
+  // The emailed reset link signs the person in, so this page must be open to signed-in visitors too.
+  { path: '/reset-password', element: <ResetPasswordPage /> },
   // The app itself: only for signed-in people.
   {
     element: <RequireAuth />,

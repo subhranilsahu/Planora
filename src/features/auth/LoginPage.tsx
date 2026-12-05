@@ -68,6 +68,9 @@ export function LoginPage() {
           error={errors.password}
           onChange={(event) => setPassword(event.target.value)}
         />
+        <Link to="/forgot-password" className="-mt-1 justify-self-end text-sm font-medium text-accent hover:underline">
+          Forgot password?
+        </Link>
         <Button type="submit" loading={submitting} className="mt-1 w-full">
           Log in
         </Button>

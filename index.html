@@ -13,6 +13,21 @@
     <meta name="apple-mobile-web-app-title" content="Planora" />
     <title>Planora</title>
 
+    <!-- Installed app only: a clean launch screen (logo on blue) shown until the app is ready, so it never flashes white. -->
+    <style>
+      .boot { display: none; }
+      @media (display-mode: standalone) {
+        .boot {
+          position: fixed; inset: 0; z-index: 100;
+          display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+          background: #0071e3; color: #fff;
+          font: 600 30px/1 -apple-system, BlinkMacSystemFont, "SF Pro Display", Inter, system-ui, sans-serif;
+          letter-spacing: -0.02em;
+        }
+        .boot svg { width: 88px; height: 88px; }
+      }
+    </style>
+
     <!-- Apply the saved theme and accent before first paint so dark mode never flashes white. -->
     <script src="/theme-init.js"></script>
 
@@ -24,7 +39,16 @@
     />
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div class="boot" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M11 7.5V25" stroke-width="2.8" />
+          <circle cx="17" cy="13.5" r="6" stroke-width="2.8" />
+          <path d="M14.4 13.7l1.9 1.9 3.3-3.8" stroke-width="1.7" stroke-opacity="0.85" />
+        </svg>
+        Planora
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

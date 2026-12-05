@@ -19,7 +19,7 @@ export function TaskList({ tasks, meta, showProject }: { tasks: Task[]; meta?: M
             animate={{
               opacity: 1,
               y: 0,
-              transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: 0.2 + Math.min(index, 12) * 0.08 },
+              transition: { duration: 0.4, ease: [0.22, 1, 0.36, 1], delay: 0.05 + Math.min(index, 10) * 0.04 },
             }}
             exit={{ opacity: 0, height: 0, transition: { duration: 0.22, ease: [0.22, 1, 0.36, 1] } }}
             className="overflow-hidden border-b border-line last:border-b-0"

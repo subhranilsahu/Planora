@@ -92,12 +92,17 @@ function HueWheel({ hue, onChange }: { hue: number; onChange: (hue: number) => v
 export function AccentPicker() {
   const [open, setOpen] = useState(false)
   const { hue, setHue, reset } = useAccent()
+  // The wheel only edits this draft. The app changes colour when Done is pressed; closing any other way drops it.
+  const [draft, setDraft] = useState(hue)
 
   return (
     <>
       <button
         type="button"
-        onClick={() => setOpen(true)}
+        onClick={() => {
+          setDraft(hue)
+          setOpen(true)
+        }}
         className="flex h-10 w-full items-center gap-3 rounded-control px-3 text-[0.95rem] text-ink-muted transition-colors hover:bg-ink/5 hover:text-ink"
       >
         <span aria-hidden className="grid size-5 place-items-center">
@@ -113,25 +118,36 @@ export function AccentPicker() {
         description="Pick a colour. Buttons, highlights and the logo follow it, in light and dark mode."
         footer={
           <>
-            <Button variant="ghost" onClick={reset} disabled={hue === DEFAULT_HUE}>
+            <Button variant="ghost" onClick={() => setDraft(DEFAULT_HUE)} disabled={draft === DEFAULT_HUE}>
               Reset to blue
             </Button>
-            <Button onClick={() => setOpen(false)}>Done</Button>
+            <Button
+              onClick={() => {
+                if (draft === DEFAULT_HUE) reset()
+                else setHue(draft)
+                setOpen(false)
+              }}
+            >
+              Done
+            </Button>
           </>
         }
       >
-        <HueWheel hue={hue} onChange={setHue} />
+        {/* Only this preview follows the draft; the rest of the app keeps its colour until Done. */}
+        <div style={{ ['--accent' as string]: `hsl(${draft} 100% 44%)` }}>
+          <HueWheel hue={draft} onChange={(next) => setDraft(Math.round(((next % 360) + 360) % 360))} />
+        </div>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           {PRESETS.map((preset) => (
             <button
               key={preset.name}
               type="button"
               aria-label={preset.name}
-              aria-pressed={Math.abs(hue - preset.hue) < 2}
-              onClick={() => setHue(preset.hue)}
+              aria-pressed={Math.abs(draft - preset.hue) < 2}
+              onClick={() => setDraft(preset.hue)}
               className={cn(
                 'size-8 rounded-full transition duration-150 hover:scale-110',
-                Math.abs(hue - preset.hue) < 2 && 'ring-2 ring-ink ring-offset-2 ring-offset-surface',
+                Math.abs(draft - preset.hue) < 2 && 'ring-2 ring-ink ring-offset-2 ring-offset-surface',
               )}
               style={{ backgroundColor: `hsl(${preset.hue} 100% 44%)` }}
             />

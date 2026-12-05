@@ -144,8 +144,7 @@ export function AuthLayout({
       </section>
 
       {/* Form: a rounded sheet that overlaps the header on phones */}
-      <section className="relative -mt-7 flex-1 rounded-t-[28px] bg-canvas px-5 pb-[max(2.5rem,env(safe-area-inset-bottom))] pt-8 sm:px-8 md:mt-0 md:grid md:place-items-center md:rounded-none md:py-10">
-      <section className="auth-sheet relative -mt-7 flex-1 rounded-t-[28px] px-5 pb-[max(2.5rem,env(safe-area-inset-bottom))] pt-8 sm:px-8 lg:mt-0 lg:grid lg:place-items-center lg:rounded-none lg:py-10">
+      <section className="auth-sheet relative -mt-7 flex-1 rounded-t-[28px] px-5 pb-[max(2.5rem,env(safe-area-inset-bottom))] pt-8 sm:px-8 md:mt-0 md:grid md:place-items-center md:rounded-none md:py-10">
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}

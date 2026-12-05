@@ -127,7 +127,6 @@
     font-size: clamp(16px, 15px + 0.2vw, 17px);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    text-rendering: optimizeLegibility;
   }
 
   body {
@@ -136,7 +135,7 @@
     font-family: var(--font-sans);
     font-size: 1rem;
     line-height: 1.5;
-    min-height: 100dvh;
+    min-height: 100svh; /* svh, not dvh: dvh resizes on every scroll as the phone's address bar hides, forcing relayout */
   }
 
   ::selection {
@@ -366,6 +365,22 @@ body {
 }
 
 /* ---------- Login / signup ---------- */
+/* The form side: white to grey in light mode, grey to black with a faint white lift in dark mode. */
+.auth-sheet {
+  background: linear-gradient(160deg, #ffffff 0%, #f0f0f3 55%, #d9d9de 100%);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .auth-sheet {
+    background:
+      radial-gradient(60% 40% at 90% 0%, rgb(255 255 255 / 0.14), transparent 70%),
+      linear-gradient(160deg, #3b3b40 0%, #151517 50%, #000000 100%);
+  }
+}
+:root[data-theme="dark"] .auth-sheet {
+  background:
+    radial-gradient(60% 40% at 90% 0%, rgb(255 255 255 / 0.14), transparent 70%),
+    linear-gradient(160deg, #3b3b40 0%, #151517 50%, #000000 100%);
+}
 @keyframes drift {
   0%,
   100% {

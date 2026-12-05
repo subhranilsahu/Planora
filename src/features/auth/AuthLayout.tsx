@@ -70,7 +70,11 @@ export function AuthLayout({
         className="relative overflow-hidden px-6 pb-14 pt-[max(2.25rem,env(safe-area-inset-top))] text-white md:hidden"
         style={{ backgroundImage: theme.gradient }}
       >
-        <div className="absolute -right-10 -top-10 size-48 rounded-full bg-white/30 blur-3xl" />
+        {/* A radial gradient, not blur-3xl: big blurs are what make Android phones stutter. */}
+        <div
+          className="absolute -right-12 -top-12 size-64 rounded-full"
+          style={{ backgroundImage: 'radial-gradient(closest-side, rgb(255 255 255 / 0.4), transparent)' }}
+        />
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
@@ -141,6 +145,7 @@ export function AuthLayout({
 
       {/* Form: a rounded sheet that overlaps the header on phones */}
       <section className="relative -mt-7 flex-1 rounded-t-[28px] bg-canvas px-5 pb-[max(2.5rem,env(safe-area-inset-bottom))] pt-8 sm:px-8 md:mt-0 md:grid md:place-items-center md:rounded-none md:py-10">
+      <section className="auth-sheet relative -mt-7 flex-1 rounded-t-[28px] px-5 pb-[max(2.5rem,env(safe-area-inset-bottom))] pt-8 sm:px-8 lg:mt-0 lg:grid lg:place-items-center lg:rounded-none lg:py-10">
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}

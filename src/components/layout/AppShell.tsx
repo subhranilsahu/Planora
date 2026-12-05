@@ -114,7 +114,7 @@ function ShellLayout() {
   }, [drawerOpen])
 
   return (
-    <div className="min-h-dvh md:grid md:grid-cols-[18rem_minmax(0,1fr)]">
+    <div className="min-h-svh md:grid md:grid-cols-[18rem_minmax(0,1fr)]">
       <a
         href="#main"
         onClick={(event) => {

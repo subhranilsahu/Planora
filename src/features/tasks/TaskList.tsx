@@ -8,6 +8,8 @@ type Meta = 'due' | 'time' | 'completed'
 /** Tasks as one rounded card with hairline dividers, like an inset list in Apple Reminders. */
 export function TaskList({ tasks, meta, showProject }: { tasks: Task[]; meta?: Meta; showProject?: boolean }) {
   if (tasks.length === 0) return null
+  // Phones: the page already fades in, so per-row entrances would be a second animation on every row.
+  const phone = typeof window !== 'undefined' && window.matchMedia('(max-width: 767px)').matches
   return (
     <ul className="card-gradient overflow-hidden rounded-card border border-line shadow-card">
       <AnimatePresence>
@@ -15,7 +17,7 @@ export function TaskList({ tasks, meta, showProject }: { tasks: Task[]; meta?: M
           <motion.li
             key={task.id}
             // Rows come in one after another; the delay applies only to arriving, not leaving.
-            initial={{ opacity: 0, y: 14 }}
+            initial={phone ? false : { opacity: 0, y: 14 }}
             animate={{
               opacity: 1,
               y: 0,

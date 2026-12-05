@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from 'react'
+import { useEffect, type CSSProperties, type ReactNode } from 'react'
 import { motion } from 'motion/react'
 import { BrandMark } from '@/components/layout/BrandMark'
 
@@ -55,11 +55,19 @@ export function AuthLayout({
   // On these screens the accent follows the variant, so buttons and links match the artwork.
   const accentVars = { '--accent': theme.accent, '--accent-soft': theme.accentSoft } as CSSProperties
 
+  // Lets index.css enlarge everything on a phone showing the desktop site (see "html[data-auth]" there).
+  useEffect(() => {
+    document.documentElement.dataset.auth = ''
+    return () => {
+      delete document.documentElement.dataset.auth
+    }
+  }, [])
+
   return (
-    <main className="flex min-h-dvh flex-col lg:grid lg:grid-cols-[1.05fr_1fr]" style={accentVars}>
+    <main className="flex min-h-dvh flex-col md:grid md:grid-cols-[1.05fr_1fr]" style={accentVars}>
       {/* Phone header: logo and tagline on the gradient */}
       <header
-        className="relative overflow-hidden px-6 pb-14 pt-[max(2.25rem,env(safe-area-inset-top))] text-white lg:hidden"
+        className="relative overflow-hidden px-6 pb-14 pt-[max(2.25rem,env(safe-area-inset-top))] text-white md:hidden"
         style={{ backgroundImage: theme.gradient }}
       >
         <div className="absolute -right-10 -top-10 size-48 rounded-full bg-white/30 blur-3xl" />
@@ -80,7 +88,7 @@ export function AuthLayout({
       {/* Brand panel (desktop only) */}
       <section
         aria-hidden
-        className="relative hidden overflow-hidden lg:block"
+        className="relative hidden overflow-hidden md:block"
         style={{
           backgroundImage: `radial-gradient(rgb(255 255 255 / 0.1) 1px, transparent 1px), ${theme.gradient}`,
           backgroundSize: '22px 22px, auto, auto, auto',
@@ -132,7 +140,7 @@ export function AuthLayout({
       </section>
 
       {/* Form: a rounded sheet that overlaps the header on phones */}
-      <section className="relative -mt-7 flex-1 rounded-t-[28px] bg-canvas px-5 pb-[max(2.5rem,env(safe-area-inset-bottom))] pt-8 sm:px-8 lg:mt-0 lg:grid lg:place-items-center lg:rounded-none lg:py-10">
+      <section className="relative -mt-7 flex-1 rounded-t-[28px] bg-canvas px-5 pb-[max(2.5rem,env(safe-area-inset-bottom))] pt-8 sm:px-8 md:mt-0 md:grid md:place-items-center md:rounded-none md:py-10">
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}

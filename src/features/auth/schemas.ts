@@ -19,6 +19,14 @@ export const signupSchema = z.object({
 
 export const forgotSchema = z.object({ email })
 
+export const renameSchema = z.object({
+  displayName: z
+    .string()
+    .trim()
+    .min(1, { error: 'Enter a name.' })
+    .max(60, { error: 'Keep your name under 60 characters.' }),
+})
+
 export const resetSchema = z.object({ password: signupSchema.shape.password })
 
 /** First error message per field, e.g. { email: 'Enter a valid email address.' }. */

@@ -3,6 +3,7 @@ import { Link } from 'react-router'
 import { Button, Input } from '@/components/ui'
 import { AuthLayout } from './AuthLayout'
 import { useAuth } from './AuthProvider'
+import { GuestButton } from './GuestButton'
 import { fieldErrors, loginSchema } from './schemas'
 
 export function LoginPage() {
@@ -75,6 +76,7 @@ export function LoginPage() {
           Log in
         </Button>
       </form>
+      <GuestButton />
     </AuthLayout>
   )
 }

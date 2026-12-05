@@ -16,6 +16,7 @@ import {
 import { Button, useToast } from '@/components/ui'
 import { useAuth, useUser } from '@/features/auth/AuthProvider'
 import { DeleteAccount } from '@/features/auth/DeleteAccount'
+import { EditName } from '@/features/auth/EditName'
 import { useProjectEditor } from '@/features/projects/ProjectEditorProvider'
 import { useProjects } from '@/features/projects/ProjectsProvider'
 import { PushToggle } from '@/features/push/PushToggle'
@@ -259,8 +260,13 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
         </button>
         <div className="flex items-center gap-2 px-2">
           <div className="min-w-0 flex-1">
-            {displayName && <p className="truncate text-[13px] font-medium">{displayName}</p>}
-            <p className="truncate text-[12px] text-ink-faint">{user.email}</p>
+            <div className="flex items-center gap-1">
+              <p className="truncate text-[13px] font-medium">
+                {displayName ?? (user.is_anonymous ? 'Guest' : 'Add your name')}
+              </p>
+              <EditName current={displayName ?? ''} />
+            </div>
+            <p className="truncate text-[12px] text-ink-faint">{user.email ?? 'Guest account, this device only'}</p>
           </div>
           <Button size="sm" variant="ghost" onClick={() => void signOut()}>
             Log out

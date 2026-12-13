@@ -2,7 +2,7 @@
 
 A calm, focused personal productivity app: tasks, projects, and a clear view of your day.
 
-**Live app:** [planora-drab-theta.vercel.app](https://planora-drab-theta.vercel.app)
+**Live app:** [planorareminder.vercel.app](https://planorareminder.vercel.app/)
 
 **Stack:** React + Vite + TypeScript, Tailwind CSS v4, Motion, TanStack Query, React Router, Supabase (Postgres + Auth + Edge Functions), deployed on Vercel.
 
@@ -10,7 +10,6 @@ A calm, focused personal productivity app: tasks, projects, and a clear view of 
 
 - [Features](#features)
 - [Keyboard shortcuts](#keyboard-shortcuts)
-- [Getting started](#getting-started)
 - [Scripts](#scripts)
 - [Deploying to Vercel](#deploying-to-vercel)
 - [Project structure](#project-structure)
@@ -63,31 +62,6 @@ Single-letter shortcuts work when you are not typing in a field.
 | `G` then `S` | Go to Search |
 | `G` then `F` | Go to Completed |
 | `G` then `L` | Go to Tags |
-
-## Getting started
-
-You need Node.js 20.19 or newer and a Supabase account.
-
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/subhranilsahu/Planora.git
-   cd Planora
-   ```
-2. **Create a Supabase project** at [supabase.com](https://supabase.com).
-3. **Apply the database schema:** Supabase dashboard, SQL Editor, run each file in `supabase/migrations/` in order: `0001_init.sql`, `0002_grants.sql`, `0003_tags.sql`, `0004_reminders.sql`, `0005_push.sql`, `0006_security.sql`, `0007_delete_account.sql`.
-4. **Add your keys:** copy `.env.example` to `.env.local` and fill in the project URL and anon key (Project Settings, API). Never commit `.env.local`, and never put the `service_role` key in the frontend.
-5. **Configure sign-in** (Supabase dashboard, Authentication):
-   - **URL Configuration:** set *Site URL* to `http://localhost:5173`. Under *Redirect URLs* add `http://localhost:5173` and `http://localhost:5173/reset-password` (the password reset email links there). When you deploy, add the same two addresses for your Vercel URL.
-   - **Sign In / Providers, Email:** keep *Confirm email* on and set the minimum password length to 10. See [`SECURITY.md`](SECURITY.md).
-   - **Anonymous sign-ins:** allow them if you want *Continue as guest* to work.
-6. **Install and run:**
-   ```bash
-   npm install
-   npm run dev
-   ```
-7. Open the URL Vite prints (usually http://localhost:5173).
-
-Background reminders need extra one-time setup: see [`supabase/PUSH_SETUP.md`](supabase/PUSH_SETUP.md).
 
 ## Scripts
 
@@ -146,7 +120,7 @@ All data lives in Supabase Postgres. Changes appear instantly on screen and save
 2. Make your change, then run `npm test` and `npm run build`.
 3. Open a pull request that says what changed and why.
 
-Database changes go in a new numbered file in `supabase/migrations/`; add it to the list in [Getting started](#getting-started).
+Database changes go in a new numbered file in `supabase/migrations/`.
 
 ## Roadmap
 

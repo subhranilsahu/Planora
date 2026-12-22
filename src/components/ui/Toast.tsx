@@ -50,7 +50,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
               exit={{ opacity: 0, y: 10, scale: 0.97, transition: { duration: 0.18 } }}
               transition={{ type: 'spring', stiffness: 420, damping: 30 }}
               className={cn(
-                'pointer-events-auto flex max-w-md items-center gap-3 rounded-control border bg-surface py-2.5 pl-4 pr-2 text-sm text-ink shadow-float',
+                'pointer-events-auto flex max-w-md items-center gap-3 glass-float rounded-control border py-2.5 pl-4 pr-2 text-sm text-ink shadow-float',
                 toast.tone === 'error' ? 'border-danger/50' : 'border-line',
               )}
             >

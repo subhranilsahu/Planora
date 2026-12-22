@@ -24,7 +24,7 @@ export function TaskList({ tasks, meta, showProject }: { tasks: Task[]; meta?: M
               transition: { duration: 0.4, ease: [0.22, 1, 0.36, 1], delay: 0.05 + Math.min(index, 10) * 0.04 },
             }}
             exit={{ opacity: 0, height: 0, transition: { duration: 0.22, ease: [0.22, 1, 0.36, 1] } }}
-            className="overflow-hidden border-b border-line last:border-b-0"
+            className="task-item overflow-hidden border-b border-line last:border-b-0"
           >
             <TaskRow task={task} meta={meta} showProject={showProject} />
           </motion.li>

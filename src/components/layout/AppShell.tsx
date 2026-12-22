@@ -129,7 +129,7 @@ function ShellLayout() {
       {/* Desktop sidebar */}
       <aside
         inert={drawerOpen}
-        className="vibrancy hidden border-r border-line px-3 py-5 md:sticky md:top-0 md:flex md:h-dvh md:flex-col md:overflow-y-auto"
+        className="vibrancy hidden rounded-3xl border border-line px-3 py-5 md:sticky md:top-3 md:my-3 md:ml-3 md:flex md:h-[calc(100dvh-1.5rem)] md:flex-col md:overflow-y-auto [&>*]:shrink-0"
       >
         <SidebarContent />
       </aside>
@@ -174,7 +174,7 @@ function ShellLayout() {
             role="dialog"
             aria-modal="true"
             aria-label="Menu"
-            className="fixed inset-y-0 left-0 z-50 flex w-80 max-w-[88vw] flex-col overflow-y-auto border-r border-line bg-canvas px-3 py-5 md:hidden"
+            className="fixed inset-y-0 left-0 z-50 flex w-80 max-w-[88vw] flex-col overflow-y-auto vibrancy border-r border-line px-3 py-5 md:hidden [&>*]:shrink-0"
             initial={{ x: '-100%' }}
             animate={{ x: 0 }}
             exit={{ x: '-100%' }}

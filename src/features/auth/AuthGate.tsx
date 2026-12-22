@@ -1,3 +1,4 @@
+import { Suspense } from 'react'
 import { Navigate, Outlet } from 'react-router'
 import { AppSkeleton } from '@/components/layout/PageSkeleton'
 import { useAuth } from './AuthProvider'
@@ -7,7 +8,11 @@ export function RequireAuth() {
   const { state } = useAuth()
   if (state.status === 'loading') return <AppSkeleton />
   if (state.status === 'signedOut') return <Navigate to="/login" replace />
-  return <Outlet />
+  return (
+    <Suspense fallback={<AppSkeleton />}>
+      <Outlet />
+    </Suspense>
+  )
 }
 
 /** Route guard for login and signup: people who are already signed in go straight to the app. */
@@ -15,5 +20,9 @@ export function GuestOnly() {
   const { state } = useAuth()
   if (state.status === 'loading') return <AppSkeleton />
   if (state.status === 'signedIn') return <Navigate to="/inbox" replace />
-  return <Outlet />
+  return (
+    <Suspense fallback={null}>
+      <Outlet />
+    </Suspense>
+  )
 }

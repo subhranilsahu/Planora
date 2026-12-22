@@ -58,7 +58,7 @@ export function TagInput({ value, onChange, suggestions }: TagInputProps) {
       <label htmlFor={id} className="text-[13px] font-medium text-ink">
         Tags
       </label>
-      <div className="flex flex-wrap items-center gap-1.5 rounded-control border border-line bg-surface px-2 py-1.5 transition-colors duration-150 focus-within:border-accent focus-within:ring-2 focus-within:ring-accent/25">
+      <div className="flex flex-wrap items-center gap-1.5 rounded-control border border-line bg-surface/55 px-2 py-1.5 transition-colors duration-150 focus-within:border-accent focus-within:ring-2 focus-within:ring-accent/25">
         {value.map((name) => (
           <span key={name} className="inline-flex items-center gap-0.5 rounded-full bg-sunken py-0.5 pl-2.5 pr-1 text-[13px]">
             #{name}

@@ -3,7 +3,7 @@ import { EyeIcon, EyeOffIcon } from '@/components/icons'
 import { cn } from '@/lib/cn'
 
 export const fieldBase =
-  'w-full rounded-control border bg-surface/80 px-4 text-base text-ink placeholder:text-ink-faint ' +
+  'w-full rounded-control border bg-surface/55 px-4 text-base text-ink placeholder:text-ink-faint ' +
   'transition duration-200 focus-visible:border-accent focus-visible:outline-none ' +
   'focus-visible:ring-4 focus-visible:ring-accent/20 disabled:opacity-50'
 

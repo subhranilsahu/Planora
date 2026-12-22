@@ -52,7 +52,7 @@ const themeOptions: Array<{ value: Theme; label: string }> = [
 function ThemeSwitch() {
   const { theme, setTheme } = useTheme()
   return (
-    <div role="group" aria-label="Theme" className="flex gap-1 rounded-control border border-line bg-surface p-1">
+    <div role="group" aria-label="Theme" className="flex gap-1 rounded-control bg-ink/5 p-1">
       {themeOptions.map((option) => (
         <button
           key={option.value}
@@ -61,7 +61,7 @@ function ThemeSwitch() {
           onClick={() => setTheme(option.value)}
           className={cn(
             'flex-1 rounded-[8px] py-1.5 text-sm font-medium transition-colors duration-150',
-            theme === option.value ? 'bg-surface text-ink shadow-card' : 'text-ink-muted hover:text-ink',
+            theme === option.value ? 'bg-surface text-ink shadow-card dark:bg-ink/15' : 'text-ink-muted hover:text-ink',
           )}
         >
           {option.label}

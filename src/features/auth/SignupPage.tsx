@@ -57,7 +57,7 @@ export function SignupPage() {
           </>
         }
       >
-        <p className="rounded-card border border-line bg-surface px-4 py-3 text-sm text-ink-muted">
+        <p className="rounded-card border border-line bg-surface/55 px-4 py-3 text-sm text-ink-muted">
           Nothing there after a minute? Check your spam folder.
         </p>
       </AuthLayout>

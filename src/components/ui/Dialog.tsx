@@ -35,7 +35,7 @@ export function Dialog({ open, onClose, title, description, children, footer }: 
       onClick={(event) => {
         if (event.target === event.currentTarget) onClose()
       }}
-      className="planora-dialog m-auto max-h-[88dvh] w-[min(38rem,calc(100vw-1.5rem))] overflow-auto rounded-card card-gradient border border-line p-0 text-ink shadow-float"
+      className="planora-dialog m-auto max-h-[88dvh] w-[min(38rem,calc(100vw-1.5rem))] overflow-auto glass-float rounded-card border border-line p-0 text-ink shadow-float"
     >
       {open && (
         <div className="p-6 sm:p-8">

@@ -59,7 +59,7 @@ function Panel({ title, className, children }: { title: string; className?: stri
   )
 }
 
-function ProgressRing({ ratio, size = 168 }: { ratio: number; size?: number }) {
+function ProgressRing({ ratio, size = 148 }: { ratio: number; size?: number }) {
   const stroke = 14
   const radius = (size - stroke) / 2
   const circumference = 2 * Math.PI * radius
@@ -106,9 +106,9 @@ export function DashboardView() {
 
       <div data-static className="grid gap-4 lg:gap-5 xl:grid-cols-12">
         <Reveal index={0} className="xl:col-span-5">
-          <section className="card-gradient h-full overflow-hidden rounded-card border border-line p-6 shadow-card sm:p-8">
+          <section className="card-gradient h-full overflow-hidden rounded-card border border-line p-5 shadow-card sm:p-7">
             <h2 className="relative text-lg font-semibold tracking-tight">Today's progress</h2>
-            <div className="relative mt-5 flex flex-wrap items-center gap-6">
+            <div className="relative mt-5 flex flex-wrap items-center gap-5">
               <div className="relative shrink-0">
                 <ProgressRing ratio={progress.ratio} />
                 <span className="absolute inset-0 grid place-items-center font-display text-5xl">
@@ -128,7 +128,7 @@ export function DashboardView() {
                 </p>
                 <p className="mt-2 text-base text-ink-muted">{progress.done} completed today</p>
                 {streak > 0 && (
-                  <p className="mt-3 inline-flex rounded-full bg-accent-soft px-3 py-1 text-sm font-medium text-accent">
+                  <p className="mt-3 inline-flex whitespace-nowrap rounded-full bg-accent-soft px-3 py-1 text-sm font-medium text-accent">
                     {streak}-day streak
                   </p>
                 )}

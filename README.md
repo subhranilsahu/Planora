@@ -40,7 +40,7 @@ A calm, focused personal productivity app: tasks, projects, and a clear view of 
 - Guest mode: try the app without an email address. A guest's tasks can only be reached from the browser they were made in.
 
 **Look and feel**
-- Light, dark and auto themes, and an accent colour wheel that recolours the whole app
+- Glass interface in light, dark and auto themes, and an accent colour wheel that recolours the whole app
 - Installable on your phone or computer as an app
 - Accessible: skip link, per-page titles, keyboard focus handling, reduced-motion support
 

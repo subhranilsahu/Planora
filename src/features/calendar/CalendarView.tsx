@@ -101,7 +101,7 @@ function DayCell({ day, month, today, selected, count, titles, onSelect, onAdd, 
         onClick={onAdd}
         className={cn(
           // Hidden on phones: the cell is too narrow and it would sit on top of the date. The add bar below does the job there.
-          'absolute right-1.5 top-1.5 hidden size-7 place-items-center rounded-full bg-accent text-accent-ink shadow-card transition duration-150 hover:scale-110 focus-visible:opacity-100 group-hover:opacity-100 sm:grid',
+          'absolute right-1.5 top-1.5 hidden size-7 place-items-center rounded-full bg-accent-fill text-accent-ink shadow-card transition duration-150 hover:scale-110 focus-visible:opacity-100 group-hover:opacity-100 sm:grid',
           selected ? 'opacity-100' : 'opacity-0',
         )}
       >

@@ -94,7 +94,7 @@ export function Checkbox({ checked, onCheckedChange, label, disabled, className,
             cx="12"
             cy="12"
             r="10.5"
-            className="fill-accent"
+            className="fill-accent-fill"
             initial={false}
             animate={{ scale: checked ? 1 : 0, opacity: checked ? 1 : 0 }}
             style={{ transformOrigin: '12px 12px' }}

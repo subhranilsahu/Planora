@@ -140,6 +140,12 @@
   --field-c: hsl(calc(var(--hue) + 10) 75% 24% / 0.5);
 }
 
+/* The accent as a solid fill behind text. Same as --accent unless the block below deepens it. */
+:root,
+.accent-scope {
+  --accent-fill: var(--accent);
+}
+
 /* Text on an accent fill: white on deep accents (blue, purple, red), near-black on bright ones
    (orange, green, teal). It is worked out from the lightness of --accent, so any element that sets
    its own --accent needs the accent-scope class. Older browsers keep white. */
@@ -147,6 +153,8 @@
   :root,
   .accent-scope {
     --accent-ink: oklch(from var(--accent) clamp(0.19, (0.63 - l) * 1000000, 1) 0 0);
+    /* Fills that carry white text are capped at a depth where it reads; bright ones are untouched. */
+    --accent-fill: oklch(from var(--accent) calc(l - max(0, l - 0.53) * clamp(0, (0.63 - l) * 1000000, 1)) c h);
   }
 
   /* Accent as text in light mode: every hue is brought down to the same readable depth.
@@ -170,6 +178,7 @@
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
   --color-accent-ink: var(--accent-ink);
+  --color-accent-fill: var(--accent-fill);
   --color-danger: var(--danger);
   --color-p-low: var(--p-low);
   --color-p-medium: var(--p-medium);
@@ -281,14 +290,14 @@
 
 /* ---------- Reusable looks ---------- */
 
-/* Accent-coloured text and icons use the readable shade; fills keep --accent. */
+/* Accent-coloured text and icons use the readable shade; fills use --accent-fill. */
 .text-accent {
   color: var(--accent-text);
 }
 
 /* Solid accent fill (the old gradient classes now simply mean "blue"). */
 .bg-brand {
-  background: var(--accent);
+  background: var(--accent-fill);
 }
 .text-gradient {
   color: inherit;

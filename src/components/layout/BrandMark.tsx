@@ -5,7 +5,7 @@
 export function BrandMark({ className = 'size-8' }: { className?: string }) {
   return (
     <svg viewBox="0 0 32 32" className={className} aria-hidden>
-      <rect width="32" height="32" rx="8" fill="var(--accent)" />
+      <rect width="32" height="32" rx="8" fill="var(--accent-fill)" />
       {/* Stem of the P */}
       <path d="M11 7.5V25" fill="none" stroke="var(--accent-ink)" strokeWidth="2.8" strokeLinecap="round" />
       {/* Bowl of the P: a reminder circle that touches the stem */}

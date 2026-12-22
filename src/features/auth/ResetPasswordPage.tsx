@@ -34,7 +34,7 @@ export function ResetPasswordPage() {
       >
         <Link
           to="/forgot-password"
-          className="inline-flex h-11 w-full items-center justify-center rounded-control bg-accent font-medium text-white"
+          className="inline-flex h-11 w-full items-center justify-center rounded-control bg-accent font-medium text-accent-ink"
         >
           Send a new link
         </Link>

@@ -6,7 +6,7 @@ type Variant = 'primary' | 'secondary' | 'ghost' | 'danger'
 type Size = 'sm' | 'md'
 
 const variants: Record<Variant, string> = {
-  primary: 'bg-accent text-white shadow-button hover:brightness-110 active:brightness-95',
+  primary: 'bg-accent text-accent-ink shadow-button hover:brightness-110 active:brightness-95',
   secondary: 'bg-sunken text-ink hover:brightness-95 dark:hover:brightness-110',
   ghost: 'text-accent hover:bg-accent-soft',
   danger: 'bg-danger text-white hover:brightness-110 active:brightness-95',

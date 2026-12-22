@@ -109,7 +109,7 @@ export function Checkbox({ checked, onCheckedChange, label, disabled, className,
           <motion.path
             d="M7.2 12.4l3.3 3.3 6.3-7"
             fill="none"
-            stroke="white"
+            stroke="var(--accent-ink)"
             strokeWidth="2.2"
             strokeLinecap="round"
             strokeLinejoin="round"

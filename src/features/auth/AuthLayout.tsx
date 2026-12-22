@@ -13,8 +13,9 @@ const THEMES = {
       'linear-gradient(160deg, #ff3b30 0%, #e0160f 50%, #8c0a06 100%)',
     ].join(', '),
     accent: '#e5251b',
+    accentText: 'light-dark(#c01a11, #ff8178)',
     accentSoft: 'rgb(229 37 27 / 0.1)',
-    glow: 'bg-[#ff6b5e]/50',
+    glow: 'radial-gradient(closest-side, rgb(255 107 94 / 0.6), transparent)',
     shadow: '0 18px 40px -12px rgb(90 0 0 / 0.5)',
   },
   blue: {
@@ -24,8 +25,9 @@ const THEMES = {
       'linear-gradient(160deg, #3aa0ff 0%, #0071e3 50%, #0a2a8a 100%)',
     ].join(', '),
     accent: '#0071e3',
+    accentText: 'light-dark(#005bb8, #5cabff)',
     accentSoft: 'rgb(0 113 227 / 0.1)',
-    glow: 'bg-[#5ac8fa]/50',
+    glow: 'radial-gradient(closest-side, rgb(90 200 250 / 0.6), transparent)',
     shadow: '0 18px 40px -12px rgb(0 20 90 / 0.5)',
   },
 } as const
@@ -53,7 +55,7 @@ export function AuthLayout({
 }) {
   const theme = THEMES[variant]
   // On these screens the accent follows the variant, so buttons and links match the artwork.
-  const accentVars = { '--accent': theme.accent, '--accent-soft': theme.accentSoft } as CSSProperties
+  const accentVars = { '--accent': theme.accent, '--accent-text': theme.accentText, '--accent-soft': theme.accentSoft } as CSSProperties
 
   // Lets index.css enlarge everything on a phone showing the desktop site (see "html[data-auth]" there).
   useEffect(() => {
@@ -98,8 +100,11 @@ export function AuthLayout({
           backgroundSize: '22px 22px, auto, auto, auto',
         }}
       >
-        <div className={`glow-pan absolute -left-20 -top-20 size-[30rem] rounded-full blur-3xl ${theme.glow}`} />
-        <div className="glow-pan absolute -bottom-32 -right-20 size-[28rem] rounded-full bg-white/25 blur-3xl [animation-delay:-6s]" />
+        <div className="glow-pan absolute -left-32 -top-32 size-[40rem]" style={{ backgroundImage: theme.glow }} />
+        <div
+          className="glow-pan absolute -bottom-44 -right-32 size-[38rem] [animation-delay:-6s]"
+          style={{ backgroundImage: 'radial-gradient(closest-side, rgb(255 255 255 / 0.3), transparent)' }}
+        />
 
         <div className="relative flex h-full flex-col justify-between p-12 text-white">
           <div className="flex items-center gap-3">
@@ -116,12 +121,12 @@ export function AuthLayout({
               className={`absolute ${card.className}`}
             >
               <div
-                className="drift flex items-center gap-3 rounded-card bg-white/95 px-4 py-3 text-[#1d1d1f]"
+                className="auth-chip drift flex items-center gap-3 rounded-card px-4 py-3 text-white"
                 style={{ ['--r' as string]: card.rotate, animationDelay: `${card.delay * 3}s`, boxShadow: theme.shadow }}
               >
                 <span
                   className={`grid size-5 place-items-center rounded-full border-2 ${
-                    card.done ? 'border-transparent text-white' : 'border-[#c7c7cc]'
+                    card.done ? 'border-transparent text-white' : 'border-white/80'
                   }`}
                   style={card.done ? { backgroundColor: theme.accent } : undefined}
                 >
@@ -131,7 +136,7 @@ export function AuthLayout({
                     </svg>
                   )}
                 </span>
-                <span className={card.done ? 'text-[#8e8e93] line-through' : ''}>{card.text}</span>
+                <span className={card.done ? 'line-through opacity-80' : ''}>{card.text}</span>
               </div>
             </motion.div>
           ))}
@@ -149,7 +154,7 @@ export function AuthLayout({
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, delay: 0.05, ease: EASE }}
-          className="mx-auto w-full max-w-sm"
+          className="auth-card card-gradient mx-auto w-full max-w-sm rounded-[28px] md:max-w-md md:p-9 md:shadow-card"
         >
           <h1 className="font-display text-3xl sm:text-4xl">{title}</h1>
           <p className="mt-2 text-base text-ink-muted">{subtitle}</p>

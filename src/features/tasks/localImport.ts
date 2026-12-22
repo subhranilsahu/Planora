@@ -1,4 +1,4 @@
-import { z } from 'zod'
+import * as z from 'zod/mini'
 import { supabase } from '@/lib/supabase'
 
 /**
@@ -11,15 +11,15 @@ const storageKey = (userId: string) => `planora.tasks.v1.${userId}`
 const localTaskSchema = z.object({
   id: z.string(),
   user_id: z.string(),
-  project_id: z.string().nullable(),
+  project_id: z.nullable(z.string()),
   title: z.string(),
   description: z.string(),
   priority: z.enum(['none', 'low', 'medium', 'high']),
-  due_at: z.string().nullable(),
+  due_at: z.nullable(z.string()),
   due_has_time: z.boolean(),
-  completed_at: z.string().nullable(),
+  completed_at: z.nullable(z.string()),
   position: z.number(),
-  recurrence_rule: z.string().nullable(),
+  recurrence_rule: z.nullable(z.string()),
   created_at: z.string(),
   updated_at: z.string(),
 })

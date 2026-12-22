@@ -177,7 +177,7 @@ export function PlanView() {
                       aria-pressed={picked === task.id}
                       className={cn(
                         'flex w-full items-center gap-2 rounded-control border px-3 py-2.5 text-left transition-colors duration-150',
-                        picked === task.id ? 'border-accent bg-accent-soft' : 'border-line bg-surface hover:bg-sunken',
+                        picked === task.id ? 'border-accent bg-accent-soft' : 'border-line bg-surface/50 hover:bg-sunken',
                       )}
                     >
                       <span className="min-w-0 flex-1 truncate text-[0.95rem]">{task.title}</span>

@@ -226,7 +226,7 @@ export function PageSkeleton() {
 /** Sidebar column, same widths and row heights as the real one. */
 function SidebarSkeleton() {
   return (
-    <aside className="vibrancy hidden border-r border-line px-3 py-5 md:sticky md:top-0 md:flex md:h-dvh md:flex-col md:overflow-hidden">
+    <aside className="vibrancy hidden rounded-3xl border border-line px-3 py-5 md:sticky md:top-3 md:my-3 md:ml-3 md:flex md:h-[calc(100dvh-1.5rem)] md:flex-col md:overflow-hidden">
       <div className="flex items-center gap-2.5 px-2">
         <BrandMark />
         <span className="font-display text-2xl">Planora</span>

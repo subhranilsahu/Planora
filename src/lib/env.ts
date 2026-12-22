@@ -1,4 +1,4 @@
-import { z } from 'zod'
+import * as z from 'zod/mini'
 
 /**
  * Validates the environment variables Planora needs.
@@ -7,9 +7,7 @@ import { z } from 'zod'
  */
 const schema = z.object({
   VITE_SUPABASE_URL: z.url({ error: 'is missing or not a valid URL (e.g. https://xxxx.supabase.co)' }),
-  VITE_SUPABASE_ANON_KEY: z
-    .string({ error: 'is missing' })
-    .min(1, { error: 'is empty' }),
+  VITE_SUPABASE_ANON_KEY: z.string({ error: 'is missing' }).check(z.minLength(1, { error: 'is empty' })),
 })
 
 export type EnvResult =

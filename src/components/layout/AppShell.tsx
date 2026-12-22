@@ -121,7 +121,7 @@ function ShellLayout() {
           event.preventDefault()
           mainRef.current?.focus()
         }}
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-control focus:bg-accent focus:px-4 focus:py-2 focus:text-accent-ink"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-control focus:bg-accent-fill focus:px-4 focus:py-2 focus:text-accent-ink"
       >
         Skip to content
       </a>
@@ -206,7 +206,7 @@ function ShellLayout() {
         onClick={() => openNew()}
         inert={drawerOpen}
         aria-label="New task"
-        className="fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-[max(1.25rem,env(safe-area-inset-right))] z-30 grid size-14 place-items-center rounded-full bg-accent text-accent-ink shadow-float transition active:scale-90 md:hidden"
+        className="fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-[max(1.25rem,env(safe-area-inset-right))] z-30 grid size-14 place-items-center rounded-full bg-accent-fill text-accent-ink shadow-float transition active:scale-90 md:hidden"
       >
         <PlusIcon className="size-6" />
       </button>

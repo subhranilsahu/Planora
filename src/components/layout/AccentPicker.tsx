@@ -134,7 +134,7 @@ export function AccentPicker() {
         }
       >
         {/* Only this preview follows the draft; the rest of the app keeps its colour until Done. */}
-        <div style={{ ['--accent' as string]: `hsl(${draft} 100% 44%)` }}>
+        <div className="accent-scope" style={{ ['--accent' as string]: `hsl(${draft} 100% 44%)` }}>
           <HueWheel hue={draft} onChange={(next) => setDraft(Math.round(((next % 360) + 360) % 360))} />
         </div>
         <div className="mt-6 flex flex-wrap justify-center gap-3">

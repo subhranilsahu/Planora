@@ -66,7 +66,7 @@ export function AuthLayout({
   }, [])
 
   return (
-    <main className="flex min-h-dvh flex-col md:grid md:grid-cols-[1.05fr_1fr]" style={accentVars}>
+    <main className="accent-scope flex min-h-dvh flex-col md:grid md:grid-cols-[1.05fr_1fr]" style={accentVars}>
       {/* Phone header: logo and tagline on the gradient */}
       <header
         className="relative overflow-hidden px-6 pb-14 pt-[max(2.25rem,env(safe-area-inset-top))] text-white md:hidden"
